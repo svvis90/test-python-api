@@ -46,3 +46,14 @@ jobs:
           image-ref: ghcr.io/${{ github.repository }}:${{ github.sha }}
           format: table
           severity: HIGH,CRITICAL
+
+      - name: Login to GHCR
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io \
+          -u "${{ github.actor }}" \
+          --password-stdin
+
+      - name: Push Docker Image
+        run: |
+          docker push \
+            ghcr.io/${{ github.repository }}:${{ github.sha }}
