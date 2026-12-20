@@ -6,6 +6,3 @@ def test_health():
 
     assert response.status_code == 200
     assert response.json["status"] == "healthy"
-
-def test_e10_intentional_failure():
-    assert 1 == 2
